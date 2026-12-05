@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest a change to the briefing engine
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Which topic or source workflow is hard with topicbrief today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the config, CLI, or output do?
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: The core pipeline should still run without an API key.
+          required: false
+        - label: Continuous integration should stay offline.
+          required: false

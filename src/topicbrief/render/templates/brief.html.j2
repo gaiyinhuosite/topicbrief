@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <style>
+    :root {
+      --bg: #efeae2;
+      --paper: #fffdf8;
+      --ink: #221e1a;
+      --muted: #4f483f;
+      --rule: #e4dcd0;
+      --link: #1f4e79;
+      --accent: #7a2f26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+    .sheet {
+      max-width: 40rem;
+      margin: 2.5rem auto;
+      padding: 2.5rem 2.25rem 3rem;
+      background: var(--paper);
+      border-top: 4px solid var(--accent);
+    }
+    .kicker {
+      margin: 0 0 0.75rem;
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 {
+      margin: 0 0 0.85rem;
+      font-size: 2.35rem;
+      line-height: 1.12;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.4rem;
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    p { margin: 0 0 0.9rem; }
+    .lede { font-size: 1.15rem; }
+    .meta, .note, footer {
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .note { margin-top: 0.25rem; }
+    article {
+      margin-top: 1.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
+    }
+    a { color: var(--link); text-underline-offset: 0.15em; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0.4rem 0 1rem;
+    }
+    .missing { font-style: italic; }
+    footer { margin-top: 2rem; }
+    @media (max-width: 680px) {
+      .sheet { margin: 0; padding: 1.5rem 1.15rem 2.25rem; }
+      h1 { font-size: 1.9rem; }
+    }
+    @media print {
+      body { background: #fff; }
+      .sheet { margin: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <p class="kicker">Briefing</p>
+    <h1>{{ title }}</h1>
+    {% for paragraph in description_paragraphs %}
+    <p class="lede">{{ paragraph }}</p>
+    {% endfor %}
+    <p class="meta"><time datetime="{{ generated_at_iso }}">{{ generated_at }}</time></p>
+    <p class="meta">{{ document_count }} documents. {{ duplicates_removed }} duplicates removed.</p>
+    <p class="note">{{ note }}</p>
+    {% if overview_paragraphs %}
+    <section class="overview" aria-label="Overview">
+      <h2>Overview</h2>
+      {% for paragraph in overview_paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% for doc in documents %}
+    <article id="{{ doc.anchor }}">
+      <h2>{{ doc.title }}</h2>
+      {% if doc.meta %}
+      <p class="meta">{{ doc.meta }}</p>
+      {% endif %}
+      {% if doc.image_url %}
+      <img src="{{ doc.image_url }}" alt="{{ doc.image_alt }}">
+      {% endif %}
+      {% if doc.missing_summary %}
+      <p class="missing">The source did not provide a summary.</p>
+      {% else %}
+      {% for paragraph in doc.summary_paragraphs %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
+      {% endif %}
+      <p><a href="{{ doc.url }}" rel="noopener noreferrer">Source</a></p>
+    </article>
+    {% endfor %}
+    <footer>topicbrief {{ version }}</footer>
+  </main>
+</body>
+</html>

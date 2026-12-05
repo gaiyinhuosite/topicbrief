@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Fixture feed</title>
+    <item>
+      <title>Fixture item</title>
+      <link>https://example.com/fixtures/rss-1</link>
+      <guid>fixture-rss-1</guid>
+      <pubDate>Thu, 15 Jan 2026 12:00:00 GMT</pubDate>
+      <description>Synthetic fixture item. Not a real article.</description>
+      <enclosure url="https://example.com/fixtures/rss-1.png" type="image/png"/>
+      <dc:creator>Fixture Author</dc:creator>
+    </item>
+    <item>
+      <title>Fixture audio</title>
+      <link>https://example.com/fixtures/rss-2</link>
+      <description>Synthetic item with a non-image enclosure.</description>
+      <enclosure url="https://example.com/fixtures/rss-2.mp3" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Fixture thumbnail</title>
+      <link>https://example.com/fixtures/rss-3</link>
+      <description><![CDATA[<p>Synthetic <em>HTML</em> description.</p>]]></description>
+      <media:thumbnail url="https://example.com/fixtures/rss-3.jpg"/>
+    </item>
+    <item>
+      <title>No link</title>
+      <description>Skipped because it has no URL.</description>
+    </item>
+    <item>
+      <link>https://example.com/fixtures/rss-4</link>
+      <description>Skipped because it has no title.</description>
+    </item>
+    <item>
+      <title>Relative enclosure</title>
+      <link>https://example.com/fixtures/rss-5</link>
+      <description>Synthetic item whose enclosure is not an absolute URL.</description>
+      <enclosure url="/local.png" type="image/png"/>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Fixture feed</title>
+  <entry>
+    <id>https://example.com/fixtures/atom-1</id>
+    <title>Fixture atom entry</title>
+    <updated>2026-01-15T12:00:00Z</updated>
+    <published>2026-01-15T12:00:00Z</published>
+    <summary>Synthetic atom fixture. Not a real article.</summary>
+    <author><name>Fixture Author</name></author>
+    <link rel="alternate" type="text/html" href="https://example.com/fixtures/atom-1"/>
+    <link rel="related" type="application/pdf" href="https://example.com/fixtures/atom-1.pdf"/>
+  </entry>
+  <entry>
+    <id>https://example.com/fixtures/atom-2</id>
+    <title>  Fixture   atom   spaces  </title>
+    <updated>2026-01-16T00:00:00Z</updated>
+    <link href="https://example.com/fixtures/atom-2"/>
+  </entry>
+</feed>

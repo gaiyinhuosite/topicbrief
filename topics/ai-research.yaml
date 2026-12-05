@@ -1,0 +1,41 @@
+# Sample topic. The source file is synthetic and uses example.com only.
+# It is not a live news feed and it does not contain real articles.
+schema_version: 1
+
+topic:
+  id: ai-research
+  title: AI research news
+  description: >
+    Sample topic for a research briefing. The bundled source is a set of
+    synthetic fixture documents with example.com URLs, so this config runs
+    offline. It is not a live news feed and it does not contain real articles.
+  language: en
+
+sources:
+  - id: sample-fixtures
+    type: fixture
+    path: ../fixtures/ai-research/documents.json
+
+dedupe:
+  # First matching document wins. Put the preferred source first.
+  strategy: url_or_title
+
+images:
+  # Keep a source image only when that source included an absolute http(s) URL.
+  # These fixtures do not include one. The engine never searches for images.
+  attach_when_present: true
+
+summarize:
+  # none copies source text and does not call an API.
+  # Set provider to grok only when you want the optional plugin.
+  provider: none
+
+render:
+  formats:
+    - markdown
+    - html
+    - email
+
+output:
+  # Resolved relative to this file, so the files land in the repository output/ directory.
+  directory: ../output

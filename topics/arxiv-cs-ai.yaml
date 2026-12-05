@@ -1,0 +1,38 @@
+# Public arXiv source for the same kind of topic.
+# Running it needs a network connection. Continuous integration does not run this file.
+schema_version: 1
+
+topic:
+  id: arxiv-cs-ai
+  title: AI research news
+  description: >
+    Example topic that reads the public arXiv API for recent Computer Science
+    Artificial Intelligence submissions. Titles, abstracts, authors, and links
+    come from arXiv. This file is not used by the offline sample or by CI.
+  language: en
+
+sources:
+  - id: arxiv
+    type: arxiv
+    query: "cat:cs.AI"
+    max_results: 10
+    sort_by: submittedDate
+    sort_order: descending
+
+dedupe:
+  strategy: url_or_title
+
+images:
+  attach_when_present: true
+
+summarize:
+  provider: none
+
+render:
+  formats:
+    - markdown
+    - html
+    - email
+
+output:
+  directory: ../output

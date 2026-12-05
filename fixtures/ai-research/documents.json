@@ -1,0 +1,47 @@
+{
+  "documents": [
+    {
+      "id": "fixture-alpha",
+      "title": "Fixture document alpha",
+      "url": "https://example.com/fixtures/alpha",
+      "published_at": "2026-01-15T12:00:00Z",
+      "summary": "Synthetic fixture text for the offline pipeline. This is not a real article.",
+      "authors": ["Fixture Author"],
+      "tags": ["fixture"]
+    },
+    {
+      "id": "fixture-alpha-tracked",
+      "title": "Fixture document alpha tracked link",
+      "url": "https://example.com/fixtures/alpha?utm_source=newsletter&utm_medium=email",
+      "published_at": "2026-01-15T12:05:00Z",
+      "summary": "Synthetic duplicate of fixture alpha. The URL is the same once tracking parameters are removed.",
+      "authors": ["Fixture Author"],
+      "tags": ["fixture"]
+    },
+    {
+      "id": "fixture-alpha-title",
+      "title": "  Fixture   document   ALPHA ",
+      "url": "https://example.com/fixtures/alpha-mirror",
+      "published_at": "2026-01-15T12:06:00Z",
+      "summary": "Synthetic document whose normalized title matches fixture alpha.",
+      "authors": ["Fixture Author"],
+      "tags": ["fixture"]
+    },
+    {
+      "id": "fixture-beta",
+      "title": "Fixture document beta",
+      "url": "https://example.com/fixtures/beta",
+      "published_at": "2026-01-16T08:30:00Z",
+      "summary": "Second synthetic fixture document for the offline pipeline. This is not a real article.",
+      "authors": ["Fixture Author"],
+      "tags": ["fixture"]
+    },
+    {
+      "id": "fixture-gamma",
+      "title": "Fixture document gamma",
+      "url": "https://example.com/fixtures/gamma/",
+      "published_at": "2026-01-17T09:00:00Z",
+      "tags": ["fixture"]
+    }
+  ]
+}
